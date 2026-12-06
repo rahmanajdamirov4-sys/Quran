@@ -237,7 +237,7 @@ function setCur(i,p,nd){if(vm){vm=0;stopRec();stopA()}cur=i;dcur=i;pg=p||pgOf(S[
  const f=PG[pg-1];$('ss').value=i;$('ps').value=pg;$('js').value=juzOf(f[0],f[1]);sel=0;st.mem.i=0;st.rep.k=Math.floor(Math.random()*(S[i].a.length-1));st.rep.done=0;if(!nd)dr();draw('mem');draw('rep');dt()}
 const T=[['read','قراءة','Чтение'],['mem','حفظ','Заучивание'],['rep','مراجعة','Повторение'],['srch','بحث','Поиск'],['taf','تفسير','Тафсир']];
 $('nv').innerHTML=T.map(t=>`<button data-t="${t[0]}" onclick="show('${t[0]}')"><span class="ar">${t[1]}</span>${t[2]}</button>`).join('');
-function show(t){if(vm&&t!=curTab){vm=0;stopA();stopRec()}curTab=t;if(dcur!=cur){dcur=cur;draw('mem');draw('rep');dt()}else if(t=='mem'||t=='rep')draw(t);document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==t));
+function show(t){if(vm&&t!=curTab){vm=0;stopA();stopRec()}curTab=t;if(S.length){if(dcur!=cur){dcur=cur;draw('mem');draw('rep');dt()}else if(t=='mem'||t=='rep')draw(t)}document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==t));
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('bar').hidden=t=='srch';window.scrollTo(0,0);if(t=='read'&&mode=='v'){const e=$('fp'+pg);if(e)e.scrollIntoView()}}
 $('th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
 show('read');
