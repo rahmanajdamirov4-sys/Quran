@@ -1,0 +1,17 @@
+{
+  "name": "Коран — чтение и заучивание",
+  "short_name": "Коран",
+  "description": "Мусхаф Медины, тафсир ас-Саади, хифз с проверкой по голосу, азкары",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#22160f",
+  "theme_color": "#22160f",
+  "lang": "ru",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
